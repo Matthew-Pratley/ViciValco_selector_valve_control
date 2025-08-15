@@ -1,4 +1,4 @@
-function [s_connect, message] = ViciValco_sv_connection_v1(port, ID);
+function [s_connect, message] = ViciValco_sv_connection_v1(port, baudrate, ID);
 % function for connecting to a ViciValco selector valve via a comport
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -16,16 +16,22 @@ function [s_connect, message] = ViciValco_sv_connection_v1(port, ID);
 
 % no imput assumes the connection is to port 1
 if nargin ==0
-    port = 'Com1';
+    port = 'COM1';
 end
 
+% no imput assumes the connection is to port 1
+if nargin <=1;
+    baudrate = 4800;
+end
+
+
 % assumes if no ID imput set the ID to blank 
-if nargin == 1
+if nargin <= 2
     ID = '';
 end
 
 % creates serial connection to device
-s_connect = serialport(port, 4800, "FlowControl","none", "Parity","none", "Timeout",5.0);
+s_connect = serialport(port, baudrate, "FlowControl","none", "Parity","none", "Timeout",5.0);
 configureTerminator(s_connect, 'CR');
 
 % Checks and confirms connection
